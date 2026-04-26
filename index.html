@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="siteTitle">Discover Croatia | Official Travel Inspiration</title>
+  <meta name="description" content="Discover Croatia through island escapes, UNESCO heritage, Adriatic cities, food and wine, and year-round travel inspiration." />
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --blue:#005f86;
+  --blue-dark:#00384f;
+  --sky:#e7f4f8;
+  --terracotta:#c8673a;
+  --sand:#f5efe6;
+  --sand-dark:#e8dccb;
+  --olive:#55775f;
+  --ink:#172027;
+  --muted:#6c757d;
+  --white:#fff;
+  --shadow:0 22px 70px rgba(18,42,56,.18);
+  --soft-shadow:0 14px 42px rgba(20,35,45,.12);
+  --radius:28px;
+  --container:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input{font:inherit}
+.container{width:min(var(--container),calc(100% - 42px));margin:0 auto}
+.page-shell{min-height:100vh;background:#fff}
+.top-strip{height:38px;background:#f6f7f8;border-bottom:1px solid rgba(0,0,0,.06);font-size:12px;color:#3f4a52}
+.top-strip-inner{display:flex;align-items:center;justify-content:space-between;height:100%;gap:20px}
+.utility-links,.utility-actions{display:flex;gap:20px;align-items:center}
+.utility-links a,.text-btn{border:0;background:none;color:#3f4a52;cursor:pointer;padding:0;font-weight:600}
+.divider{height:14px;width:1px;background:#c7cdd1}
+.main-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.08);transition:box-shadow .25s ease}
+.main-header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.nav-wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#20a4c9);color:#fff;font-weight:800;letter-spacing:.04em;box-shadow:0 12px 24px rgba(0,95,134,.22)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.05}.brand-copy strong{font-size:18px}.brand-copy small{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:4px;text-transform:uppercase}
+.main-nav{display:flex;align-items:center;gap:2px;height:100%;flex:1;justify-content:center}
+.nav-item{position:relative;height:100%;display:flex;align-items:center}.nav-item>a{padding:28px 14px;font-weight:700;font-size:14px;color:#24313a}.nav-item>a:hover{color:var(--blue)}
+.nav-item>a.active{color:var(--blue);position:relative}
+.nav-item>a.active::after{content:"";position:absolute;bottom:18px;left:14px;right:14px;height:2px;background:var(--blue);border-radius:2px}
+.mega-menu{position:absolute;top:76px;left:50%;transform:translateX(-50%) translateY(8px);width:470px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:24px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;opacity:0;visibility:hidden;pointer-events:none;transition:.22s ease}.mega-menu.wide{width:560px}.nav-item:hover .mega-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}.mega-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--terracotta);font-weight:800;margin:0 0 8px}.mega-menu h4{font-family:'Playfair Display',serif;font-size:25px;margin:0 0 8px}.mega-menu p{font-size:13px;color:var(--muted);margin:0}.mega-menu ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}.mega-menu li a{font-size:14px;font-weight:700;color:#263842}.mega-menu li a:hover{color:var(--terracotta)}
+.nav-actions{display:flex;align-items:center;gap:14px}.deals-pill{background:var(--terracotta);color:#fff;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(200,103,58,.22)}.hamburger{display:none;background:none;border:0;width:38px;height:32px;padding:4px;cursor:pointer}.hamburger span{display:block;height:2px;background:#111;margin:6px 0}.mobile-panel{display:none;position:absolute;left:0;right:0;top:78px;background:#fff;padding:18px 24px;box-shadow:var(--soft-shadow)}.mobile-panel a{display:block;padding:14px 0;font-weight:800;border-bottom:1px solid #eee}
+.lang-switcher{display:flex;gap:6px;align-items:center}
+.lang-btn{background:none;border:1px solid transparent;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:800;color:#3f4a52;cursor:pointer;text-transform:uppercase}
+.lang-btn:hover{color:var(--blue)}
+.lang-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+.hero{position:relative;min-height:calc(100vh - 116px);display:flex;align-items:center;overflow:hidden;background:#001e2d}.hero-bg{position:absolute;inset:0;background-image:var(--bg);background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity 1.2s ease, transform 6s ease}.hero-bg.active{opacity:1;transform:scale(1)}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,22,33,.78) 0%,rgba(0,36,52,.45) 45%,rgba(0,0,0,.14) 100%),linear-gradient(0deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 42%)}.hero-content{position:relative;z-index:1;color:#fff;padding:120px 0 96px}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#f8c992;margin:0 0 16px}.eyebrow.dark{color:var(--terracotta)}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(58px,8vw,122px);line-height:.91;margin:0 0 22px;letter-spacing:-.04em}.hero-subtitle{font-size:clamp(18px,2vw,24px);max-width:640px;margin:0 0 34px;color:rgba(255,255,255,.92)}.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:15px 25px;font-weight:800}.primary-btn{background:#fff;color:var(--blue-dark)}.secondary-btn{border:1px solid rgba(255,255,255,.65);color:#fff}.hero-controls{position:absolute;z-index:3;right:calc((100vw - min(var(--container),calc(100vw - 42px)))/2);bottom:40px;display:flex;gap:10px}.hero-dot{width:46px;height:4px;border-radius:99px;border:0;background:rgba(255,255,255,.45);cursor:pointer}.hero-dot.active{background:#fff}.scroll-cue{position:absolute;left:calc((100vw - min(var(--container),calc(100vw - 42px)))/2);bottom:34px;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;z-index:2;opacity:.82}
+.at-a-glance{background:#fff;margin-top:-44px;position:relative;z-index:4}.glance-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.glance-card{padding:30px 28px;border-right:1px solid #edf0f2}.glance-card:last-child{border-right:0}.glance-card span{font-family:'Playfair Display',serif;font-size:42px;color:var(--blue);font-weight:800;line-height:1}.glance-card p{margin:8px 0 0;font-weight:700;color:#44505a;font-size:14px}
+
+.section{padding:105px 0}.section-head{margin-bottom:34px}.section-head.centered{text-align:center;max-width:780px;margin-inline:auto}.split-head{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,520px);gap:40px;align-items:end}.section h2,.feature-panel h2,.newsletter h2{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,64px);line-height:.98;margin:0;color:#15242c;letter-spacing:-.035em}.section-intro{font-size:17px;color:var(--muted);margin:0;max-width:680px}
+.deco-line{width:70px;height:4px;background:linear-gradient(90deg,var(--blue),var(--terracotta));border-radius:2px;margin-top:14px}.section-head.centered .deco-line{margin-left:auto;margin-right:auto}
+
+.featured-cats{background:linear-gradient(180deg,#fff 0%,var(--sand) 100%)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.cat-card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 16px 36px rgba(20,30,35,.07);transition:.35s ease;border:1px solid #edf0f2}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(18,42,56,.18)}
+.cat-card img{height:220px;width:100%;object-fit:cover}
+.cat-card .cat-body{padding:26px}
+.cat-card span{display:inline-block;color:var(--terracotta);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.12em;margin-bottom:8px}
+.cat-card h3{font-size:22px;line-height:1.15;margin:0 0 10px}
+.cat-card p{margin:0;color:var(--muted);font-size:15px}
+.cat-card .cat-link{display:inline-flex;margin-top:14px;font-weight:900;color:var(--blue);font-size:14px}
+
+.stories{background:#fff}.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.story-card{background:#fff;border:1px solid #edf0f2;border-radius:26px;overflow:hidden;box-shadow:0 16px 36px rgba(20,30,35,.07);transition:.35s ease}.story-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(18,42,56,.18)}.story-card img{height:240px;width:100%;object-fit:cover}.story-card span{display:inline-block;margin:22px 22px 8px;color:var(--terracotta);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.12em}.story-card h3{font-size:24px;line-height:1.15;margin:0 22px 8px}.story-card p{margin:0 22px 24px;color:var(--muted)}
+
+.newsletter{padding:90px 0;background:var(--sand)}.newsletter-card{border-radius:36px;background:linear-gradient(135deg,#fff,#f7efe4);box-shadow:var(--shadow);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.newsletter-card h2{font-size:48px}.newsletter-card p{color:var(--muted)}.newsletter-form{display:flex;gap:12px;background:#fff;border-radius:999px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.08)}.newsletter-form input{flex:1;border:0;outline:0;padding:0 18px;min-width:0}.newsletter-form button{border:0;background:var(--blue);color:#fff;font-weight:900;border-radius:999px;padding:14px 22px;cursor:pointer}
+.footer{background:#0e1a21;color:#fff;padding:70px 0 26px}.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}.footer .brand-mark{background:#fff;color:var(--blue-dark);box-shadow:none}.footer .brand-copy small{color:rgba(255,255,255,.65)}.footer-note{color:rgba(255,255,255,.66);max-width:320px}.footer h4{margin:0 0 14px}.footer a{display:block;color:rgba(255,255,255,.68);margin:9px 0}.footer a:hover{color:#fff}.socials{display:flex;gap:10px}.socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);font-weight:900}.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(255,255,255,.55);font-size:13px}
+.search-overlay{position:fixed;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);z-index:300;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.25s ease}.search-overlay.open{opacity:1;visibility:visible}.close-search{position:absolute;right:34px;top:28px;border:0;background:#111;color:#fff;width:48px;height:48px;border-radius:50%;font-size:28px;cursor:pointer}.search-box{width:min(760px,calc(100% - 42px))}.search-box input{width:100%;border:0;border-bottom:3px solid var(--ink);font-size:34px;outline:0;padding:18px 0;background:transparent}.quick-searches{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.quick-searches span{font-weight:900}.quick-searches a{color:var(--blue);font-weight:800}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media (max-width:1000px){.main-nav,.deals-pill{display:none}.hamburger{display:block}.mobile-panel.open{display:block}.glance-grid{grid-template-columns:repeat(2,1fr)}.cat-grid,.story-grid{grid-template-columns:repeat(2,1fr)}.newsletter-card{grid-template-columns:1fr}.split-head{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.top-strip{display:none}.nav-wrap{height:70px}.brand-copy small{display:none}.hero{min-height:78vh}.hero-content{padding:90px 0 70px}.glance-grid,.cat-grid,.story-grid,.footer-grid{grid-template-columns:1fr}.at-a-glance{margin-top:0}.glance-card{border-right:0;border-bottom:1px solid #edf0f2}.newsletter-form{border-radius:24px;flex-direction:column}.newsletter-form input{padding:14px}.section{padding:78px 0}.hero-controls{left:21px;right:auto}.scroll-cue{display:none}.search-box input{font-size:24px}.cat-card img{height:180px}}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <div class="utility-links">
+          <a href="index.html#stories" data-i18n="utilStories">Travel stories</a>
+          <a href="plan-your-trip.html" data-i18n="utilEssentials">Traveller essentials</a>
+          <a href="#newsletter" data-i18n="utilNewsletter">Newsletter</a>
+        </div>
+        <div class="utility-actions">
+          <button class="text-btn" id="openSearch" aria-label="Open search" data-i18n="search">Search</button>
+          <span class="divider"></span>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-setlang="en">EN</button>
+            <button class="lang-btn" data-setlang="zh">中文</button>
+            <button class="lang-btn" data-setlang="hr">HR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="main-header" id="header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="Discover Croatia Home">
+          <span class="brand-mark">DC</span>
+          <span class="brand-copy">
+            <strong>Discover Croatia</strong>
+            <small data-i18n="tagline">Full of islands, heritage and light</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <div class="nav-item">
+            <a href="whats-happening.html" data-i18n="navHappening">What's Happening</a>
+            <div class="mega-menu">
+              <div>
+                <p class="mega-kicker" data-i18n="megaYearRound">Year-round inspiration</p>
+                <h4 data-i18n="megaSeasonal">Seasonal Croatia</h4>
+                <p data-i18n="megaSeasonalDesc">From national parks in spring to island nights in summer and Zagreb's winter lights.</p>
+              </div>
+              <ul>
+                <li><a href="whats-happening.html#spring" data-i18n="subSpring">Spring escapes</a></li>
+                <li><a href="whats-happening.html#summer" data-i18n="subSummer">Summer on the Adriatic</a></li>
+                <li><a href="whats-happening.html#autumn" data-i18n="subAutumn">Autumn flavours</a></li>
+                <li><a href="whats-happening.html#winter" data-i18n="subWinter">Winter city breaks</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="things-to-do.html" data-i18n="navThings">Things to Do</a>
+            <div class="mega-menu wide">
+              <div>
+                <p class="mega-kicker" data-i18n="megaChooseStyle">Choose your travel style</p>
+                <h4 data-i18n="megaCoastCulture">Coast, culture, nature and adventure</h4>
+                <p data-i18n="megaCoastCultureDesc">Explore classic highlights or build a journey around islands, food, heritage or landscapes.</p>
+              </div>
+              <ul>
+                <li><a href="things-to-do.html#popular" data-i18n="subPopular">Popular</a></li>
+                <li><a href="things-to-do.html#heritage" data-i18n="subHeritage">Heritage</a></li>
+                <li><a href="things-to-do.html#islands" data-i18n="subIslands">Islands</a></li>
+                <li><a href="things-to-do.html#nature" data-i18n="subNature">Nature</a></li>
+                <li><a href="things-to-do.html#adventure" data-i18n="subAdventure">Adventure</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="nav-item"><a href="food-wine.html" data-i18n="navFood">Food & Wine</a></div>
+          <div class="nav-item"><a href="regions.html" data-i18n="navRegions">Regions</a></div>
+          <div class="nav-item"><a href="plan-your-trip.html" data-i18n="navPlan">Plan Your Trip</a></div>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="deals-pill" href="must-see-places.html" data-i18n="navMustSee">Must-see places</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="whats-happening.html" data-i18n="navHappening">What's Happening</a>
+        <a href="things-to-do.html" data-i18n="navThings">Things to Do</a>
+        <a href="food-wine.html" data-i18n="navFood">Food & Wine</a>
+        <a href="regions.html" data-i18n="navRegions">Regions</a>
+        <a href="plan-your-trip.html" data-i18n="navPlan">Plan Your Trip</a>
+        <a href="must-see-places.html" data-i18n="navMustSee">Must-see places</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-label="Discover Croatia hero">
+        <div class="hero-bg active" style="--bg:url('https://images.unsplash.com/photo-1414862625453-d87604a607e4?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=3000');"></div>
+        <div class="hero-bg" style="--bg:url('https://images.unsplash.com/photo-1589312133722-eab40c686ebb?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=3000');"></div>
+        <div class="hero-bg" style="--bg:url('https://images.unsplash.com/photo-1533977397732-47222b2dd81f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=3000');"></div>
+        <div class="hero-shade"></div>
+        <div class="container hero-content reveal">
+          <p class="eyebrow" data-i18n="heroEyebrow">The Adriatic, reimagined</p>
+          <h1 data-i18n="heroTitle">Discover Croatia</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Where ancient cities, island escapes and natural wonders come together in one unforgettable journey.</p>
+          <div class="hero-buttons">
+            <a class="primary-btn" href="things-to-do.html" data-i18n="btnExplore">Explore Experiences</a>
+            <a class="secondary-btn" href="plan-your-trip.html" data-i18n="btnPlan">Plan Your Trip</a>
+          </div>
+        </div>
+        <div class="hero-controls" aria-label="Hero carousel controls">
+          <button class="hero-dot active" data-slide="0" aria-label="Show Dubrovnik"></button>
+          <button class="hero-dot" data-slide="1" aria-label="Show Plitvice Lakes"></button>
+          <button class="hero-dot" data-slide="2" aria-label="Show Hvar"></button>
+        </div>
+        <div class="scroll-cue" data-i18n="scrollCue">Scroll</div>
+      </section>
+
+      <section class="at-a-glance" aria-label="Croatia at a glance">
+        <div class="container glance-grid">
+          <div class="glance-card reveal"><span>1,000+</span><p data-i18n="glanceIslands">islands and islets along the Adriatic</p></div>
+          <div class="glance-card reveal"><span>10</span><p data-i18n="glanceUnesco">UNESCO World Heritage listings</p></div>
+          <div class="glance-card reveal"><span>8</span><p data-i18n="glanceParks">national parks from lakes to islands</p></div>
+          <div class="glance-card reveal"><span>4</span><p data-i18n="glanceSeasons">seasons of coast, culture and cuisine</p></div>
+        </div>
+      </section>
+
+      <section class="section featured-cats">
+        <div class="container">
+          <div class="section-head centered reveal">
+            <p class="eyebrow dark" data-i18n="featEyebrow">Explore Croatia</p>
+            <h2 data-i18n="featTitle">Find your perfect journey</h2>
+            <div class="deco-line"></div>
+            <p class="section-intro" data-i18n="featIntro">Whether you are drawn by ancient walls, island bays, forest trails or local flavours, start your adventure here.</p>
+          </div>
+          <div class="cat-grid reveal">
+            <a class="cat-card" href="whats-happening.html">
+              <img src="https://images.unsplash.com/photo-1595171250522-ae1c060c288d?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Spring national park">
+              <div class="cat-body">
+                <span data-i18n="catHappeningLabel">Seasons</span>
+                <h3 data-i18n="catHappening">What's Happening</h3>
+                <p data-i18n="catHappeningDesc">Spring waterfalls, summer islands, autumn harvests and winter city lights.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+            <a class="cat-card" href="things-to-do.html">
+              <img src="https://images.unsplash.com/photo-1678393998870-f7ad5e9ae81a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Split waterfront">
+              <div class="cat-body">
+                <span data-i18n="catThingsLabel">Themes</span>
+                <h3 data-i18n="catThings">Things to Do</h3>
+                <p data-i18n="catThingsDesc">Heritage, islands, nature, food and adventure for every traveller.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+            <a class="cat-card" href="must-see-places.html">
+              <img src="https://images.unsplash.com/photo-1414862625453-d87604a607e4?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Dubrovnik walls">
+              <div class="cat-body">
+                <span data-i18n="catMustLabel">Highlights</span>
+                <h3 data-i18n="catMust">Must-See Places</h3>
+                <p data-i18n="catMustDesc">The walled cities, lakes and islands that define Croatia.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+            <a class="cat-card" href="food-wine.html">
+              <img src="https://images.unsplash.com/photo-1705321013394-f088b06ba544?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Croatian wine">
+              <div class="cat-body">
+                <span data-i18n="catFoodLabel">Flavours</span>
+                <h3 data-i18n="catFood">Food & Wine</h3>
+                <p data-i18n="catFoodDesc">Seafood, truffles, olive oil and vineyard landscapes.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+            <a class="cat-card" href="regions.html">
+              <img src="https://images.unsplash.com/photo-1692204019705-0a859ecd3695?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Rovinj">
+              <div class="cat-body">
+                <span data-i18n="catRegionsLabel">Neighbourhoods</span>
+                <h3 data-i18n="catRegions">Regions</h3>
+                <p data-i18n="catRegionsDesc">Dalmatia, Istria, Kvarner and Continental Croatia.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+            <a class="cat-card" href="plan-your-trip.html">
+              <img src="https://images.unsplash.com/photo-1659346476531-cb07b96c5b13?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Zagreb">
+              <div class="cat-body">
+                <span data-i18n="catPlanLabel">Practical</span>
+                <h3 data-i18n="catPlan">Plan Your Trip</h3>
+                <p data-i18n="catPlanDesc">Ferries, itineraries, travel tips and essential guides.</p>
+                <span class="cat-link" data-i18n="catLink">Explore →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stories" id="stories">
+        <div class="container">
+          <div class="section-head centered reveal">
+            <p class="eyebrow dark" data-i18n="storiesEyebrow">Travel Stories & Guides</p>
+            <h2 data-i18n="storiesTitle">Make the most of your Croatian journey</h2>
+            <div class="deco-line"></div>
+            <p class="section-intro" data-i18n="storiesIntro">Start with a travel style, then follow curated ideas for culture, coast, nature and flavour.</p>
+          </div>
+          <div class="story-grid reveal">
+            <article class="story-card">
+              <img src="https://images.unsplash.com/photo-1414862625453-d87604a607e4?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Dubrovnik coast">
+              <span data-i18n="story1Label">Top Picks</span>
+              <h3 data-i18n="story1Title">Classic Croatia in one route</h3>
+              <p data-i18n="story1Desc">Dubrovnik, Split and Plitvice create the perfect first journey.</p>
+            </article>
+            <article class="story-card">
+              <img src="https://images.unsplash.com/photo-1678393998870-f7ad5e9ae81a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Split Croatia waterfront">
+              <span data-i18n="story2Label">First-Timer</span>
+              <h3 data-i18n="story2Title">From Roman stone to island blue</h3>
+              <p data-i18n="story2Desc">Use Split as a lively gateway to Dalmatian islands and historic towns.</p>
+            </article>
+            <article class="story-card">
+              <img src="https://images.unsplash.com/photo-1692204019705-0a859ecd3695?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Rovinj old town Croatia">
+              <span data-i18n="story3Label">Culture Lover</span>
+              <h3 data-i18n="story3Title">Small towns, big stories</h3>
+              <p data-i18n="story3Desc">Explore Rovinj, Trogir and Korčula through stone lanes and sea views.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="newsletter" id="newsletter">
+        <div class="container newsletter-card reveal">
+          <div>
+            <p class="eyebrow" data-i18n="newsEyebrow">Discover Croatia Newsletter</p>
+            <h2 data-i18n="newsTitle">Get inspired before you go</h2>
+            <p data-i18n="newsDesc">Seasonal travel ideas, island escapes and cultural highlights, delivered like a postcard from the Adriatic.</p>
+          </div>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email address" aria-label="Email address" data-i18n-placeholder="newsPlaceholder">
+            <button type="submit" data-i18n="newsBtn">Sign Up Now</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark">DC</span>
+            <span class="brand-copy"><strong>Discover Croatia</strong><small data-i18n="footerTag">Official travel inspiration</small></span>
+          </a>
+          <p class="footer-note" data-i18n="footerNote">A destination portal for island escapes, heritage cities, nature parks and Adriatic flavours.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footExplore">Explore</h4>
+          <a href="whats-happening.html" data-i18n="navHappening">What's Happening</a>
+          <a href="things-to-do.html" data-i18n="navThings">Things to Do</a>
+          <a href="must-see-places.html" data-i18n="navMustSee">Must-See</a>
+          <a href="regions.html" data-i18n="navRegions">Regions</a>
+        </div>
+        <div>
+          <h4 data-i18n="footPlan">Plan</h4>
+          <a href="plan-your-trip.html" data-i18n="navPlan">Travel Guide</a>
+          <a href="plan-your-trip.html" data-i18n="footEssentials">Traveller Essentials</a>
+          <a href="plan-your-trip.html" data-i18n="footStay">Where to Stay</a>
+          <a href="plan-your-trip.html" data-i18n="footItin">Suggested Itineraries</a>
+        </div>
+        <div>
+          <h4 data-i18n="footConnect">Connect With Us</h4>
+          <div class="socials"><a href="#">IG</a><a href="#">YT</a><a href="#">FB</a><a href="#">TT</a></div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span data-i18n="footCopy">Copyright © 2026 Discover Croatia. All Rights Reserved.</span>
+        <span data-i18n="footLegal">Terms of Use · Privacy Policy · Cookie Policy</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="close-search" id="closeSearch" aria-label="Close search">×</button>
+    <div class="search-box">
+      <p class="eyebrow dark" data-i18n="searchTitle">Search Discover Croatia</p>
+      <input type="search" placeholder="Search islands, cities, national parks..." aria-label="Search website" data-i18n-placeholder="searchPlaceholder">
+      <div class="quick-searches"><span data-i18n="popSearch">Popular:</span><a href="must-see-places.html" data-i18n="popDubrovnik">Dubrovnik</a><a href="things-to-do.html#islands" data-i18n="popIsland">Island hopping</a><a href="food-wine.html" data-i18n="popFood">Food & wine</a><a href="plan-your-trip.html" data-i18n="popGuide">Travel guide</a></div>
+    </div>
+  </div>
+
+  <script>
+const i18n = {
+  en: {
+    siteTitle:"Discover Croatia | Official Travel Inspiration",
+    utilStories:"Travel stories", utilEssentials:"Traveller essentials", utilNewsletter:"Newsletter",
+    search:"Search", tagline:"Full of islands, heritage and light",
+    navHappening:"What's Happening", navThings:"Things to Do", navFood:"Food & Wine", navRegions:"Regions", navPlan:"Plan Your Trip", navMustSee:"Must-see places",
+    megaYearRound:"Year-round inspiration", megaSeasonal:"Seasonal Croatia", megaSeasonalDesc:"From national parks in spring to island nights in summer and Zagreb's winter lights.",
+    subSpring:"Spring escapes", subSummer:"Summer on the Adriatic", subAutumn:"Autumn flavours", subWinter:"Winter city breaks",
+    megaChooseStyle:"Choose your travel style", megaCoastCulture:"Coast, culture, nature and adventure", megaCoastCultureDesc:"Explore classic highlights or build a journey around islands, food, heritage or landscapes.",
+    subPopular:"Popular", subHeritage:"Heritage", subIslands:"Islands", subNature:"Nature", subAdventure:"Adventure",
+    heroEyebrow:"The Adriatic, reimagined", heroTitle:"Discover Croatia", heroSubtitle:"Where ancient cities, island escapes and natural wonders come together in one unforgettable journey.",
+    btnExplore:"Explore Experiences", btnPlan:"Plan Your Trip", scrollCue:"Scroll",
+    glanceIslands:"islands and islets along the Adriatic", glanceUnesco:"UNESCO World Heritage listings", glanceParks:"national parks from lakes to islands", glanceSeasons:"seasons of coast, culture and cuisine",
+    featEyebrow:"Explore Croatia", featTitle:"Find your perfect journey", featIntro:"Whether you are drawn by ancient walls, island bays, forest trails or local flavours, start your adventure here.",
+    catHappeningLabel:"Seasons", catHappening:"What's Happening", catHappeningDesc:"Spring waterfalls, summer islands, autumn harvests and winter city lights.", catLink:"Explore →",
+    catThingsLabel:"Themes", catThings:"Things to Do", catThingsDesc:"Heritage, islands, nature, food and adventure for every traveller.",
+    catMustLabel:"Highlights", catMust:"Must-See Places", catMustDesc:"The walled cities, lakes and islands that define Croatia.",
+    catFoodLabel:"Flavours", catFood:"Food & Wine", catFoodDesc:"Seafood, truffles, olive oil and vineyard landscapes.",
+    catRegionsLabel:"Neighbourhoods", catRegions:"Regions", catRegionsDesc:"Dalmatia, Istria, Kvarner and Continental Croatia.",
+    catPlanLabel:"Practical", catPlan:"Plan Your Trip", catPlanDesc:"Ferries, itineraries, travel tips and essential guides.",
+    storiesEyebrow:"Travel Stories & Guides", storiesTitle:"Make the most of your Croatian journey", storiesIntro:"Start with a travel style, then follow curated ideas for culture, coast, nature and flavour.",
+    story1Label:"Top Picks", story1Title:"Classic Croatia in one route", story1Desc:"Dubrovnik, Split and Plitvice create the perfect first journey.",
+    story2Label:"First-Timer", story2Title:"From Roman stone to island blue", story2Desc:"Use Split as a lively gateway to Dalmatian islands and historic towns.",
+    story3Label:"Culture Lover", story3Title:"Small towns, big stories", story3Desc:"Explore Rovinj, Trogir and Korčula through stone lanes and sea views.",
+    newsEyebrow:"Discover Croatia Newsletter", newsTitle:"Get inspired before you go", newsDesc:"Seasonal travel ideas, island escapes and cultural highlights, delivered like a postcard from the Adriatic.",
+    newsPlaceholder:"Email address", newsBtn:"Sign Up Now",
+    footerTag:"Official travel inspiration", footerNote:"A destination portal for island escapes, heritage cities, nature parks and Adriatic flavours.",
+    footExplore:"Explore", footPlan:"Plan", footEssentials:"Traveller Essentials", footStay:"Where to Stay", footItin:"Suggested Itineraries", footConnect:"Connect With Us",
+    footCopy:"Copyright © 2026 Discover Croatia. All Rights Reserved.", footLegal:"Terms of Use · Privacy Policy · Cookie Policy",
+    searchTitle:"Search Discover Croatia", searchPlaceholder:"Search islands, cities, national parks...", popSearch:"Popular:", popDubrovnik:"Dubrovnik", popIsland:"Island hopping", popFood:"Food & wine", popGuide:"Travel guide"
+  },
+  zh: {
+    siteTitle:"发现克罗地亚 | 官方旅行灵感",
+    utilStories:"旅行故事", utilEssentials:"旅行者必备", utilNewsletter:"订阅通讯",
+    search:"搜索", tagline:"岛屿、遗产与阳光",
+    navHappening:"当季活动", navThings:"游玩项目", navFood:"美食与美酒", navRegions:"地区", navPlan:"行程规划", navMustSee:"必游景点",
+    megaYearRound:"全年灵感", megaSeasonal:"四季克罗地亚", megaSeasonalDesc:"从春天的国家公园到夏天的岛屿夜晚，再到萨格勒布的冬日灯光。",
+    subSpring:"春日逃离", subSummer:"亚得里亚海之夏", subAutumn:"秋日风味", subWinter:"冬日城市假期",
+    megaChooseStyle:"选择你的旅行风格", megaCoastCulture:"海岸、文化、自然与冒险", megaCoastCultureDesc:"探索经典亮点，或围绕岛屿、美食、遗产或风景打造旅程。",
+    subPopular:"热门", subHeritage:"遗产", subIslands:"岛屿", subNature:"自然", subAdventure:"冒险",
+    heroEyebrow:"重新想象的亚得里亚海", heroTitle:"发现克罗地亚", heroSubtitle:"古老城市、岛屿度假与自然奇观在此汇聚，成就一段难忘旅程。",
+    btnExplore:"探索体验", btnPlan:"规划行程", scrollCue:"滚动",
+    glanceIslands:"亚得里亚海沿岸的岛屿与岛礁", glanceUnesco:"联合国教科文组织世界遗产", glanceParks:"从湖泊到岛屿的国家公园", glanceSeasons:"海岸、文化与美食的四季",
+    featEyebrow:"探索克罗地亚", featTitle:"找到你的完美旅程", featIntro:"无论你是被古城墙、岛屿海湾、森林小径还是当地风味所吸引，从这里开始你的冒险。",
+    catHappeningLabel:"季节", catHappening:"当季活动", catHappeningDesc:"春天的瀑布、夏天的岛屿、秋天的收获和冬天的城市灯光。", catLink:"探索 →",
+    catThingsLabel:"主题", catThings:"游玩项目", catThingsDesc:"为每位旅行者提供遗产、岛屿、自然、美食与冒险。",
+    catMustLabel:"亮点", catMust:"必游景点", catMustDesc:"城墙城市、湖泊和岛屿，定义克罗地亚的风景。",
+    catFoodLabel:"风味", catFood:"美食与美酒", catFoodDesc:"海鲜、松露、橄榄油和葡萄园风光。",
+    catRegionsLabel:"区域", catRegions:"地区", catRegionsDesc:"达尔马提亚、伊斯特拉、克瓦内尔和克罗地亚内陆。",
+    catPlanLabel:"实用信息", catPlan:"行程规划", catPlanDesc:"轮渡、路线、旅行贴士和必备指南。",
+    storiesEyebrow:"旅行故事与指南", storiesTitle:"充分利用你的克罗地亚之旅", storiesIntro:"从一种旅行风格开始，然后跟随精心策划的文化、海岸、自然和风味灵感。",
+    story1Label:"精选推荐", story1Title:"一条路线游遍经典克罗地亚", story1Desc:"杜布罗夫尼克、斯普利特和普利特维采构成完美的首次旅程。",
+    story2Label:"首次到访", story2Title:"从罗马石墙到蔚蓝岛屿", story2Desc:"以斯普利特为门户，通往达尔马提亚岛屿和历史名城。",
+    story3Label:"文化爱好者", story3Title:"小镇大故事", story3Desc:"漫步罗维尼、特罗吉尔和科尔丘拉的石头小巷，欣赏海景。",
+    newsEyebrow:"发现克罗地亚通讯", newsTitle:"出发前获取灵感", newsDesc:"季节性旅行灵感、岛屿度假和文化亮点，像来自亚得里亚海的明信片一样送达。",
+    newsPlaceholder:"电子邮箱", newsBtn:"立即订阅",
+    footerTag:"官方旅行灵感", footerNote:"一个关于岛屿度假、遗产城市、自然公园和亚得里亚海风味的目的地门户。",
+    footExplore:"探索", footPlan:"规划", footEssentials:"旅行者必备", footStay:"住宿推荐", footItin:"推荐路线", footConnect:"关注我们",
+    footCopy:"版权所有 © 2026 发现克罗地亚。保留所有权利。", footLegal:"使用条款 · 隐私政策 · Cookie 政策",
+    searchTitle:"搜索发现克罗地亚", searchPlaceholder:"搜索岛屿、城市、国家公园...", popSearch:"热门:", popDubrovnik:"杜布罗夫尼克", popIsland:"跳岛游", popFood:"美食与美酒", popGuide:"旅行指南"
+  },
+  hr: {
+    siteTitle:"Otkrijte Hrvatsku | Službena turistička inspiracija",
+    utilStories:"Putne priče", utilEssentials:"Osnovno za putnike", utilNewsletter:"Bilten",
+    search:"Pretraži", tagline:"Puna otoka, baštine i svjetla",
+    navHappening:"Događanja", navThings:"Aktivnosti", navFood:"Hrana i vino", navRegions:"Regije", navPlan:"Planirajte putovanje", navMustSee:"Ne smijete propustiti",
+    megaYearRound:"Inspiracija cijele godine", megaSeasonal:"Sezonska Hrvatska", megaSeasonalDesc:"Od nacionalnih parkova na proljeće do otoka ljeti i zagrebačkih zimskih svjetala.",
+    subSpring:"Proljetni bijeg", subSummer:"Ljeto na Jadranu", subAutumn:"Jesenski okusi", subWinter:"Zimski gradski odmor",
+    megaChooseStyle:"Odaberite svoj stil putovanja", megaCoastCulture:"Obala, kultura, priroda i avantura", megaCoastCultureDesc:"Istražite klasične znamenitosti ili gradite putovanje oko otoka, hrane, baštine ili krajolika.",
+    subPopular:"Popularno", subHeritage:"Baština", subIslands:"Otoci", subNature:"Priroda", subAdventure:"Avantura",
+    heroEyebrow:"Jadran, zamisljen novim", heroTitle:"Otkrijte Hrvatsku", heroSubtitle:"Gdje se drevni gradovi, otoci i prirodna čuda spajaju u jedno nezaboravno putovanje.",
+    btnExplore:"Istražite doživljaje", btnPlan:"Planirajte putovanje", scrollCue:"Pomak",
+    glanceIslands:"otoka i otočića uz Jadran", glanceUnesco:"UNESCO-ova svjetska baština", glanceParks:"nacionalnih parkova od jezera do otoka", glanceSeasons:"godišnja doba obale, kulture i kuhinje",
+    featEyebrow:"Istražite Hrvatsku", featTitle:"Pronađite svoje savršeno putovanje", featIntro:"Bilo da vas privlače drevni zidovi, otočni zaljevi, šumske staze ili lokalni okusi, započnite svoju avanturu ovdje.",
+    catHappeningLabel:"Godisnja doba", catHappening:"Događanja", catHappeningDesc:"Proljetni vodopadi, ljetni otoci, jesenske žetve i zimska svjetla grada.", catLink:"Istraži →",
+    catThingsLabel:"Teme", catThings:"Aktivnosti", catThingsDesc:"Baština, otoci, priroda, hrana i avantura za svakog putnika.",
+    catMustLabel:"Znamenitosti", catMust:"Ne smijete propustiti", catMustDesc:"Gradovi sa zidinama, jezera i otoci koji definiraju Hrvatsku.",
+    catFoodLabel:"Okusi", catFood:"Hrana i vino", catFoodDesc:"Morska hrana, tartufi, maslinovo ulje i vinogradi.",
+    catRegionsLabel:"Regije", catRegions:"Regije", catRegionsDesc:"Dalmacija, Istra, Kvarner i kontinentalna Hrvatska.",
+    catPlanLabel:"Praktično", catPlan:"Planirajte putovanje", catPlanDesc:"Trajekti, itinerari, putni savjeti i osnovni vodiči.",
+    storiesEyebrow:"Putne priče i vodiči", storiesTitle:"Iskoristite svoje putovanje Hrvatskom", storiesIntro:"Započnite sa stilom putovanja, a zatim pratite kurirane ideje za kulturu, obalu, prirodu i okus.",
+    story1Label:"Top izbor", story1Title:"Klasična Hrvatska u jednoj ruti", story1Desc:"Dubrovnik, Split i Plitvice čine savršeno prvo putovanje.",
+    story2Label:"Prvi put", story2Title:"Od rimskog kamena do otoka u plavom", story2Desc:"Koristite Split kao živahnu vrata dalmatinskim otocima i povijesnim gradovima.",
+    story3Label:"Ljubitelj kulture", story3Title:"Mali gradovi, velike priče", story3Desc:"Istražite Rovinj, Trogir i Korčulu kroz kamene ulice i pogled na more.",
+    newsEyebrow:"Bilten Otkrijte Hrvatsku", newsTitle:"Nadahnite se prije odlaska", newsDesc:"Sezonske putne ideje, otoci i kulturni vrhunci, dostavljeni kao razglednica s Jadrana.",
+    newsPlaceholder:"Email adresa", newsBtn:"Prijavite se",
+    footerTag:"Službena turistička inspiracija", footerNote:"Portal za otočke bijegove, gradove baštine, parkove prirode i jadranske okuse.",
+    footExplore:"Istraži", footPlan:"Planiraj", footEssentials:"Osnovno za putnike", footStay:"Gdje odsjesti", footItin:"Predloženi itinerari", footConnect:"Povežite se s nama",
+    footCopy:"Autorska prava © 2026 Otkrijte Hrvatsku. Sva prava pridržana.", footLegal:"Uvjeti korištenja · Politika privatnosti · Politika kolačića",
+    searchTitle:"Pretražite Otkrijte Hrvatsku", searchPlaceholder:"Pretražite otoke, gradove, nacionalne parkove...", popSearch:"Popularno:", popDubrovnik:"Dubrovnik", popIsland:"Skakanje po otocima", popFood:"Hrana i vino", popGuide:"Putni vodič"
+  }
+};
+
+let currentLang = localStorage.getItem('dc-lang') || 'en';
+function applyLang(lang){
+  currentLang = lang;
+  localStorage.setItem('dc-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.setlang===lang));
+  const dict = i18n[lang];
+  if(!dict) return;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.dataset.i18nPlaceholder;
+    if(dict[key]) el.placeholder = dict[key];
+  });
+  document.title = dict.siteTitle || document.title;
+}
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyLang(btn.dataset.setlang));
+});
+applyLang(currentLang);
+
+const header = document.getElementById('header');
+const hamburger = document.getElementById('hamburger');
+const mobilePanel = document.getElementById('mobilePanel');
+const openSearch = document.getElementById('openSearch');
+const closeSearch = document.getElementById('closeSearch');
+const searchOverlay = document.getElementById('searchOverlay');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+hamburger.addEventListener('click', () => mobilePanel.classList.toggle('open'));
+mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobilePanel.classList.remove('open')));
+openSearch.addEventListener('click', () => searchOverlay.classList.add('open'));
+closeSearch.addEventListener('click', () => searchOverlay.classList.remove('open'));
+
+const heroSlides = document.querySelectorAll('.hero-bg');
+const heroDots = document.querySelectorAll('.hero-dot');
+let currentSlide = 0;
+function setSlide(index){
+  heroSlides[currentSlide].classList.remove('active');
+  heroDots[currentSlide].classList.remove('active');
+  currentSlide = index;
+  heroSlides[currentSlide].classList.add('active');
+  heroDots[currentSlide].classList.add('active');
+}
+heroDots.forEach(dot => dot.addEventListener('click', () => setSlide(Number(dot.dataset.slide))));
+setInterval(() => setSlide((currentSlide + 1) % heroSlides.length), 5200);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const newsletterForm = document.querySelector('.newsletter-form');
+newsletterForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const button = newsletterForm.querySelector('button');
+  const original = button.textContent;
+  button.textContent = currentLang==='zh'?'感谢订阅!':(currentLang==='hr'?'Hvala!':'Thank you!');
+  setTimeout(() => button.textContent = original, 1800);
+});
+  </script>
+</body>
+</html>
